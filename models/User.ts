@@ -1,13 +1,10 @@
-import clientPromise from "@/lib/db";
+import clientPromise from "@/lib/mongodb";
 
 export async function getUserByEmail(email: string) {
   const client = await clientPromise;
-  const db = client.db();
-  return db.collection("users").findOne({ email });
-}
+  const db = client.db("care-xyz");
 
-export async function createUser(user: any) {
-  const client = await clientPromise;
-  const db = client.db();
-  return db.collection("users").insertOne(user);
+  const user = await db.collection("users").findOne({ email });
+
+  return user;
 }
